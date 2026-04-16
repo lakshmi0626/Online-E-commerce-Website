@@ -1,0 +1,13 @@
+.card {
+  display: flex;
+  gap: 10px;
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.card img {
+  width: 100px;
+  height: 80px;
+  object-fit: cover;
+}

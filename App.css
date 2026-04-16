@@ -1,0 +1,41 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #f4f6f8;
+}
+
+.container {
+  padding: 20px;
+}
+
+.success {
+  text-align: center;
+  color: green;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.categories button {
+  padding: 8px;
+  border: none;
+  background: #ddd;
+  cursor: pointer;
+}
+
+.categories .active {
+  background: blue;
+  color: white;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 500px;
+  margin: auto;
+}

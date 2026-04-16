@@ -1,0 +1,15 @@
+.cart {
+  background: white;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+}
+
+textarea, select {
+  width: 100%;
+  margin-top: 10px;
+}
