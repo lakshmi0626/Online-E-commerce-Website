@@ -4,9 +4,21 @@ import "./Cart.css";
 function Cart({ cart, setOrderPlaced, updateQuantity, removeFromCart }) {
   const [address, setAddress] = useState("");
   const [delivery, setDelivery] = useState("Standard Delivery");
+  const [coupon, setCoupon] = useState("");
+  const [couponStatus, setCouponStatus] = useState("");
+  const [discount, setDiscount] = useState(0);
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   const deliveryFee = delivery === "Express Delivery" && cart.length ? 99 : 0;
-  const total = subtotal + deliveryFee;
+  const total = Math.max(0, subtotal + deliveryFee - discount);
+  const applyCoupon = () => {
+    if (coupon.trim().toUpperCase() === "SAVE10" && subtotal > 0) {
+      setDiscount(Math.round(subtotal * 0.1));
+      setCouponStatus("10% discount applied.");
+    } else {
+      setDiscount(0);
+      setCouponStatus("Invalid code. Try SAVE10.");
+    }
+  };
 
   const placeOrder = (event) => {
     event.preventDefault();
@@ -26,7 +38,9 @@ function Cart({ cart, setOrderPlaced, updateQuantity, removeFromCart }) {
         <form onSubmit={placeOrder} className="checkout-form">
           <label>Delivery address<textarea required minLength="10" placeholder="House no., street, city, PIN code" value={address} onChange={(event) => setAddress(event.target.value)} /></label>
           <label>Delivery option<select value={delivery} onChange={(event) => setDelivery(event.target.value)}><option>Standard Delivery</option><option>Express Delivery</option></select></label>
+          <div className="coupon-row"><label htmlFor="coupon-code">Promo code</label><div><input id="coupon-code" value={coupon} onChange={(event) => { setCoupon(event.target.value); setCouponStatus(""); }} placeholder="Enter code" /><button type="button" onClick={applyCoupon}>Apply</button></div>{couponStatus && <small role="status">{couponStatus}</small>}</div>
           <div className="price-line"><span>Subtotal</span><span>₹{subtotal.toLocaleString("en-IN")}</span></div>
+          {discount > 0 && <div className="price-line discount-line"><span>Discount (SAVE10)</span><span>−₹{discount.toLocaleString("en-IN")}</span></div>}
           <div className="price-line"><span>Delivery</span><span>{deliveryFee ? `₹${deliveryFee}` : "Free"}</span></div>
           <div className="price-total"><span>Total</span><strong>₹{total.toLocaleString("en-IN")}</strong></div>
           <button className="checkout-button" type="submit">Place order <span>→</span></button>
