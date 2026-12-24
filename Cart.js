@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./Cart.css";
 
-function Cart({ cart, setOrderPlaced, updateQuantity, removeFromCart }) {
+function Cart({ cart, setOrderPlaced, updateQuantity, removeFromCart, clearCart }) {
   const [address, setAddress] = useState("");
   const [delivery, setDelivery] = useState("Standard Delivery");
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -16,6 +16,7 @@ function Cart({ cart, setOrderPlaced, updateQuantity, removeFromCart }) {
       return;
     }
     setOrderPlaced(true);
+    clearCart();
   };
 
   return (
