@@ -1,17 +1,16 @@
 # Mega Store
 
-A responsive React storefront demo with product discovery, category filters, search, sorting, a quantity-aware shopping bag and a simple checkout form.
+A responsive React storefront demo built with Vite.
 
 ## Requirements
-- Node.js 18 or newer
+- Node.js 20+
 - npm
 
-## Run locally
+## Start locally
 ```bash
 npm install
 npm run dev
 ```
-Open the local URL printed by Vite (usually http://localhost:5173).
 
 ## Quality checks
 ```bash
@@ -19,12 +18,13 @@ npm test
 npm run build
 ```
 
-## Current features
-- Browse products by category.
-- Search by product name and sort by price or name.
-- Add products to the bag, change quantities and remove items.
-- Choose standard or express delivery and enter a delivery address.
-- Responsive layout for desktop, tablet and mobile screens.
+## Features
+- Product search, category filtering, price filtering and sorting.
+- Wishlist and cart saved in browser local storage.
+- Product detail dialog and selection shortlist for comparison.
+- Stock availability labels and disabled add-to-cart for unavailable demo items.
+- Cart quantity controls, promo code demo (SAVE10), delivery selection and address validation.
+- Responsive layout and GitHub Actions test/build workflow.
 
-## Important scope note
-This is a front-end demonstration. Orders are not sent to a server, payments are not processed, and cart data is not persisted between browser sessions. Do not enter real payment or sensitive personal information.
+## Demo limitations
+This is a front-end learning project. Stock values are sample data. Orders are not sent to a server, payment is not processed, and there is no real customer account or order history. Do not enter real payment details or sensitive personal information.
