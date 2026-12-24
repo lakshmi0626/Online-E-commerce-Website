@@ -85,6 +85,7 @@ function App() {
         </div>
         <aside id="cart" className="cart-panel"><Cart cart={cart} setOrderPlaced={setOrderPlaced} updateQuantity={updateQuantity} removeFromCart={removeFromCart} /></aside>
       </section>
+      {selectedProduct && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedProduct(null)}><section className="product-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" onClick={(event) => event.stopPropagation()}><button className="modal-close" type="button" aria-label="Close product details" onClick={() => setSelectedProduct(null)}>×</button><img src={selectedProduct.image} alt={selectedProduct.title} /><p className="eyebrow">{selectedProduct.category}</p><h2 id="detail-title">{selectedProduct.title}</h2><p>{selectedProduct.description}</p><strong>₹{selectedProduct.price.toLocaleString("en-IN")}</strong><button className="checkout-button" type="button" onClick={() => { addToCart(selectedProduct); setSelectedProduct(null); }}>Add to bag</button></section></div>}
       {orderPlaced && <div className="order-banner" role="status">Your order has been placed successfully. Thank you for shopping with us!</div>}
       <footer className="site-footer"><span>Mega Store</span><span>Made for everyday living.</span></footer>
     </main>
