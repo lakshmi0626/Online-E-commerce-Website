@@ -5,7 +5,7 @@ function ProductCard({ product, addToCart, isWishlisted = false, onToggleWishlis
   return (
     <article className="product-card">
       <div className="product-image-wrap">
-        <img src={product.image} alt={product.title} loading="lazy" />
+        <img src={product.image} alt={product.title} loading="lazy" decoding="async" />
         <span className="product-category">{product.category}</span>
         <button className={"wishlist-button" + (isWishlisted ? " is-saved" : "")} type="button" aria-label={isWishlisted ? "Remove " + product.title + " from wishlist" : "Save " + product.title + " to wishlist"} aria-pressed={isWishlisted} onClick={() => onToggleWishlist(product.id)}>{isWishlisted ? "♥" : "♡"}</button>
       </div>
