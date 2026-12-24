@@ -11,6 +11,7 @@ function ProductCard({ product, addToCart }) {
       <div className="product-info">
         <h3>{product.title}</h3>
         <p className="product-description">{product.description}</p>
+        <button className="compare-button" type="button" aria-pressed={isCompared} onClick={() => onToggleCompare(product.id)}>{isCompared ? "Selected to compare" : "Compare"}</button>
         <div className="product-card-bottom"><strong>₹{product.price.toLocaleString("en-IN")}</strong><button type="button" onClick={() => addToCart(product)} aria-label={`Add ${product.title} to cart`}>Add to bag <span aria-hidden="true">+</span></button></div>
       </div>
     </article>
