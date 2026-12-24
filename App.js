@@ -33,6 +33,7 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("featured");
   const [maxPrice, setMaxPrice] = useState("all");
+  const [wishlistOnly, setWishlistOnly] = useState(false);
   const [compareIds, setCompareIds] = useState([]);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [orderPlaced, setOrderPlaced] = useState(false);
@@ -44,13 +45,13 @@ export default function App() {
     let result = products.filter((p) =>
       (category === "All" || p.category === category) &&
       p.title.toLowerCase().includes(search.trim().toLowerCase()) &&
-      (maxPrice === "all" || p.price <= Number(maxPrice))
+      (maxPrice === "all" || p.price <= Number(maxPrice)) && (!wishlistOnly || wishlist.includes(p.id))
     );
     if (sort === "price-low") result = [...result].sort((a, b) => a.price - b.price);
     if (sort === "price-high") result = [...result].sort((a, b) => b.price - a.price);
     if (sort === "name") result = [...result].sort((a, b) => a.title.localeCompare(b.title));
     return result;
-  }, [category, search, sort, maxPrice]);
+  }, [category, search, sort, maxPrice, wishlistOnly, wishlist]);
 
   const addToCart = (product) => {
     if (product.stock === 0) return;
@@ -66,7 +67,7 @@ export default function App() {
   const toggleWishlist = (id) => setWishlist((items) => items.includes(id) ? items.filter((x) => x !== id) : [...items, id]);
   const toggleCompare = (id) => setCompareIds((items) => items.includes(id) ? items.filter((x) => x !== id) : items.length < 3 ? [...items, id] : items);
 
-  const resetFilters = () => { setCategory("All"); setSearch(""); setSort("featured"); setMaxPrice("all"); };
+  const resetFilters = () => { setCategory("All"); setSearch(""); setSort("featured"); setMaxPrice("all"); setWishlistOnly(false); };
 
   return (
     <main className="store-shell">
@@ -87,6 +88,7 @@ export default function App() {
             <label className="sort-control"><span>Max price</span><select aria-label="Maximum price" value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)}><option value="all">Any price</option><option value="1000">Up to ₹1,000</option><option value="2000">Up to ₹2,000</option><option value="5000">Up to ₹5,000</option><option value="10000">Up to ₹10,000</option></select></label>
             <label className="sort-control"><span>Sort by</span><select aria-label="Sort products" value={sort} onChange={(e) => setSort(e.target.value)}><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name</option></select></label>
           </div>
+          <button className={"wishlist-filter" + (wishlistOnly ? " active" : "")} type="button" aria-pressed={wishlistOnly} onClick={() => setWishlistOnly((value) => !value)}>♡ Saved items only</button>
           <nav className="categories" aria-label="Product categories">{categories.map((item) => <button key={item} type="button" className={category === item ? "active" : ""} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}</nav>
           {compareIds.length > 0 && <div className="compare-summary" role="status"><strong>{compareIds.length}/3 products selected to compare</strong><span>{products.filter((p) => compareIds.includes(p.id)).map((p) => p.title).join(" · ")}</span><button type="button" onClick={() => setCompareIds([])}>Clear comparison</button></div>}
           {visibleProducts.length ? <div className="product-grid" aria-label="Product results">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} addToCart={addToCart} isWishlisted={wishlist.includes(product.id)} onToggleWishlist={toggleWishlist} isCompared={compareIds.includes(product.id)} onToggleCompare={toggleCompare} onViewDetails={setSelectedProduct} />)}</div> : <div className="empty-results"><h3>No products found</h3><p>Try another search or category.</p><button type="button" onClick={resetFilters}>Clear all filters</button></div>}
