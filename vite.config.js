@@ -3,10 +3,10 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  // The original project keeps JSX in .js files; tell Vite to parse those files as JSX.
+  // Existing components use JSX in .js files; parse those files with the JSX loader.
   esbuild: {
     loader: "jsx",
-    include: /\\.js$/,
+    include: /\.js$/,
     exclude: /node_modules/
   },
   test: {
