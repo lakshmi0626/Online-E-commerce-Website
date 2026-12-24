@@ -36,9 +36,12 @@ export default function App() {
   const [compareIds, setCompareIds] = useState([]);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [orderPlaced, setOrderPlaced] = useState(false);
+  const [recentIds, setRecentIds] = useState(() => readStorage("mega-store-recent", []));
 
   useEffect(() => { window.localStorage.setItem("mega-store-cart", JSON.stringify(cart)); }, [cart]);
   useEffect(() => { window.localStorage.setItem("mega-store-wishlist", JSON.stringify(wishlist)); }, [wishlist]);
+  useEffect(() => { window.localStorage.setItem("mega-store-recent", JSON.stringify(recentIds)); }, [recentIds]);
+  const viewProduct = (product) => { setRecentIds((ids) => [product.id, ...ids.filter((id) => id !== product.id)].slice(0, 5)); setSelectedProduct(product); };
 
   const visibleProducts = useMemo(() => {
     let result = products.filter((p) =>
@@ -89,10 +92,11 @@ export default function App() {
           </div>
           <nav className="categories" aria-label="Product categories">{categories.map((item) => <button key={item} type="button" className={category === item ? "active" : ""} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}</nav>
           {compareIds.length > 0 && <div className="compare-summary" role="status"><strong>{compareIds.length}/3 products selected to compare</strong><span>{products.filter((p) => compareIds.includes(p.id)).map((p) => p.title).join(" · ")}</span><button type="button" onClick={() => setCompareIds([])}>Clear comparison</button></div>}
-          {visibleProducts.length ? <div className="product-grid" aria-label="Product results">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} addToCart={addToCart} isWishlisted={wishlist.includes(product.id)} onToggleWishlist={toggleWishlist} isCompared={compareIds.includes(product.id)} onToggleCompare={toggleCompare} onViewDetails={setSelectedProduct} />)}</div> : <div className="empty-results"><h3>No products found</h3><p>Try another search or category.</p><button type="button" onClick={resetFilters}>Clear all filters</button></div>}
+          {visibleProducts.length ? <div className="product-grid" aria-label="Product results">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} addToCart={addToCart} isWishlisted={wishlist.includes(product.id)} onToggleWishlist={toggleWishlist} isCompared={compareIds.includes(product.id)} onToggleCompare={toggleCompare} onViewDetails={viewProduct} />)}</div> : <div className="empty-results"><h3>No products found</h3><p>Try another search or category.</p><button type="button" onClick={resetFilters}>Clear all filters</button></div>}
         </div>
         <aside id="cart" className="cart-panel"><Cart cart={cart} setOrderPlaced={setOrderPlaced} updateQuantity={updateQuantity} removeFromCart={removeFromCart} clearCart={() => setCart([])} /></aside>
       </section>
+      {recentIds.length > 0 && <section className="recently-viewed"><p className="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Recently viewed</h2><div>{products.filter((p) => recentIds.includes(p.id)).map((p) => <button type="button" key={p.id} onClick={() => viewProduct(p)}>{p.title} · ₹{p.price.toLocaleString("en-IN")}</button>)}</div></section>}
       {selectedProduct && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedProduct(null)}><section className="product-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" onClick={(e) => e.stopPropagation()}><button className="modal-close" type="button" aria-label="Close product details" onClick={() => setSelectedProduct(null)}>×</button><img src={selectedProduct.image} alt={selectedProduct.title} /><p className="eyebrow">{selectedProduct.category}</p><h2 id="detail-title">{selectedProduct.title}</h2><p>{selectedProduct.description}</p><strong>₹{selectedProduct.price.toLocaleString("en-IN")}</strong><button className="checkout-button" type="button" disabled={selectedProduct.stock === 0} onClick={() => { addToCart(selectedProduct); setSelectedProduct(null); }}>Add to bag</button></section></div>}
       {orderPlaced && <div className="order-banner" role="status" aria-live="polite">Your demo order has been placed. Thank you for shopping with us!</div>}
       <footer className="site-footer"><span>Mega Store</span><span>Made for everyday living.</span></footer>
