@@ -73,7 +73,7 @@ function App() {
 
       <section className="shop-layout">
         <div className="catalog">
-          <div className="section-heading"><div><p className="eyebrow">OUR COLLECTION</p><h2>Shop the edit</h2></div><span className="result-count">{visibleProducts.length} products</span></div>
+          <div className="section-heading"><div><p className="eyebrow">OUR COLLECTION</p><h2>Shop the edit</h2></div><span className="result-count" aria-live="polite">{visibleProducts.length} products</span></div>
           <div className="toolbar">
             <label className="search-box"><span aria-hidden="true">⌕</span><input aria-label="Search products" placeholder="Search products..." value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} /></label>
             <label className="sort-control"><span>Sort by</span><select value={sortOrder} onChange={(event) => setSortOrder(event.target.value)}><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name</option></select></label>
@@ -81,11 +81,11 @@ function App() {
           <nav className="categories" aria-label="Product categories">
             {categories.map((category) => <button key={category} type="button" className={selectedCategory === category ? "active" : ""} aria-pressed={selectedCategory === category} onClick={() => setSelectedCategory(category)}>{category}</button>)}
           </nav>
-          {visibleProducts.length ? <div className="product-grid">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} addToCart={addToCart} />)}</div> : <div className="empty-results"><h3>No products found</h3><p>Try another search or category.</p><button onClick={() => { setSearchTerm(""); setSelectedCategory("All"); }}>Clear filters</button></div>}
+          {visibleProducts.length ? <div className="product-grid" aria-label="Product results">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} addToCart={addToCart} />)}</div> : <div className="empty-results"><h3>No products found</h3><p>Try another search or category.</p><button onClick={() => { setSearchTerm(""); setSelectedCategory("All"); }}>Clear filters</button></div>}
         </div>
         <aside id="cart" className="cart-panel"><Cart cart={cart} setOrderPlaced={setOrderPlaced} updateQuantity={updateQuantity} removeFromCart={removeFromCart} /></aside>
       </section>
-      {orderPlaced && <div className="order-banner" role="status">Your order has been placed successfully. Thank you for shopping with us!</div>}
+      {orderPlaced && <div className="order-banner" role="status" aria-live="polite">Your order has been placed successfully. Thank you for shopping with us!</div>}
       <footer className="site-footer"><span>Mega Store</span><span>Made for everyday living.</span></footer>
     </main>
   );

@@ -5,7 +5,7 @@ function ProductCard({ product, addToCart }) {
   return (
     <article className="product-card">
       <div className="product-image-wrap">
-        <img src={product.image} alt={product.title} loading="lazy" />
+        <img src={product.image} alt={product.title} loading="lazy" decoding="async" />
         <span className="product-category">{product.category}</span>
       </div>
       <div className="product-info">
