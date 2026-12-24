@@ -23,24 +23,31 @@ const products = [
 const categories = ["All", ...new Set(products.map((product) => product.category))];
 
 function App() {
-  const [cart, setCart] = useState([]);
+  const [cart, setCart] = useState(() => { try { const saved = JSON.parse(window.localStorage.getItem("mega-store-cart") || "[]"); return Array.isArray(saved) ? saved.filter((item) => item && Number.isInteger(item.id) && Number.isInteger(item.qty) && item.qty > 0) : []; } catch { return []; } });
+  const [wishlist, setWishlist] = useState(() => { try { const saved = JSON.parse(window.localStorage.getItem("mega-store-wishlist") || "[]"); return Array.isArray(saved) ? saved.filter(Number.isInteger) : []; } catch { return []; } });
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
   const [sortOrder, setSortOrder] = useState("featured");
+  const [priceLimit, setPriceLimit] = useState("all");
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [compareIds, setCompareIds] = useState([]);
+
+  React.useEffect(() => { window.localStorage.setItem("mega-store-cart", JSON.stringify(cart)); }, [cart]);
+  React.useEffect(() => { window.localStorage.setItem("mega-store-wishlist", JSON.stringify(wishlist)); }, [wishlist]);
+  const toggleWishlist = (productId) => setWishlist((current) => current.includes(productId) ? current.filter((id) => id !== productId) : [...current, productId]);
 
   const visibleProducts = useMemo(() => {
     let result = products.filter((product) => {
       const matchesCategory = selectedCategory === "All" || product.category === selectedCategory;
       const matchesSearch = product.title.toLowerCase().includes(searchTerm.trim().toLowerCase());
-      return matchesCategory && matchesSearch;
+      const matchesPrice = priceLimit === "all" || product.price <= Number(priceLimit);
+      return matchesCategory && matchesSearch && matchesPrice;
     });
     if (sortOrder === "price-low") result = [...result].sort((a, b) => a.price - b.price);
     if (sortOrder === "price-high") result = [...result].sort((a, b) => b.price - a.price);
     if (sortOrder === "name") result = [...result].sort((a, b) => a.title.localeCompare(b.title));
     return result;
-  }, [selectedCategory, searchTerm, sortOrder]);
+  }, [selectedCategory, searchTerm, sortOrder, priceLimit]);
 
   const addToCart = (product) => {
     setCart((current) => {
@@ -64,7 +71,7 @@ function App() {
       <header className="site-header">
         <a className="brand" href="/" aria-label="Mega Store home"><span className="brand-mark">M</span><span>Mega Store</span></a>
         <p className="header-note">Good finds. Better everyday.</p>
-        <a className="header-cart" href="#cart">Bag <span>{cart.reduce((sum, item) => sum + item.qty, 0)}</span></a>
+        <div className="header-actions"><a className="wishlist-count" href="#products">Saved <span>{wishlist.length}</span></a><a className="header-cart" href="#cart">Bag <span>{cart.reduce((sum, item) => sum + item.qty, 0)}</span></a></div>
       </header>
 
       <section className="hero">
@@ -73,21 +80,39 @@ function App() {
       </section>
 
       <section className="shop-layout">
+
         <div className="catalog">
+          <div className="section-heading"><div><p className="eyebrow">OUR COLLECTION</p><h2>Shop the edit</h2></div><span className="result-count" aria-live="polite">{visibleProducts.length} products</span></div>
+=======
+        <div className="catalog" id="products">
           <div className="section-heading"><div><p className="eyebrow">OUR COLLECTION</p><h2>Shop the edit</h2></div><span className="result-count">{visibleProducts.length} products</span></div>
+
           <div className="toolbar">
             <label className="search-box"><span aria-hidden="true">⌕</span><input aria-label="Search products" placeholder="Search products..." value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} /></label>
+            <label className="sort-control"><span>Max price</span><select aria-label="Maximum price" value={priceLimit} onChange={(event) => setPriceLimit(event.target.value)}><option value="all">Any price</option><option value="1000">Up to ₹1,000</option><option value="2000">Up to ₹2,000</option><option value="5000">Up to ₹5,000</option><option value="10000">Up to ₹10,000</option></select></label>
             <label className="sort-control"><span>Sort by</span><select value={sortOrder} onChange={(event) => setSortOrder(event.target.value)}><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name</option></select></label>
           </div>
           <nav className="categories" aria-label="Product categories">
             {categories.map((category) => <button key={category} type="button" className={selectedCategory === category ? "active" : ""} aria-pressed={selectedCategory === category} onClick={() => setSelectedCategory(category)}>{category}</button>)}
           </nav>
+
           {compareIds.length > 0 && <div className="compare-summary" role="status"><strong>{compareIds.length}/3 products selected to compare</strong><span>{products.filter((item) => compareIds.includes(item.id)).map((item) => item.title).join(" · ")}</span><button type="button" onClick={() => setCompareIds([])}>Clear comparison</button></div>}
           {visibleProducts.length ? <div className="product-grid">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} addToCart={addToCart} />)}</div> : <div className="empty-results"><h3>No products found</h3><p>Try another search or category.</p><button onClick={() => { setSearchTerm(""); setSelectedCategory("All"); }}>Clear filters</button></div>}
+=======
+
+          {visibleProducts.length ? <div className="product-grid" aria-label="Product results">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} addToCart={addToCart} />)}</div> : <div className="empty-results"><h3>No products found</h3><p>Try another search or category.</p><button onClick={() => { setSearchTerm(""); setSelectedCategory("All"); }}>Clear filters</button></div>}
+=======
+ 
+          {visibleProducts.length ? <div className="product-grid">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} addToCart={addToCart} />)}</div> : <div className="empty-results"><h3>No products found</h3><p>Try another search or category.</p><button onClick={() => { setSearchTerm(""); setSelectedCategory("All"); setPriceLimit("all"); }}>Clear filters</button></div>}
+=======
+          {visibleProducts.length ? <div className="product-grid">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} addToCart={addToCart} isWishlisted={wishlist.includes(product.id)} onToggleWishlist={toggleWishlist} />)}</div> : <div className="empty-results"><h3>No products found</h3><p>Try another search or category.</p><button onClick={() => { setSearchTerm(""); setSelectedCategory("All"); }}>Clear filters</button></div>}
+
+
+
         </div>
-        <aside id="cart" className="cart-panel"><Cart cart={cart} setOrderPlaced={setOrderPlaced} updateQuantity={updateQuantity} removeFromCart={removeFromCart} /></aside>
+        <aside id="cart" className="cart-panel"><Cart cart={cart} setOrderPlaced={setOrderPlaced} updateQuantity={updateQuantity} removeFromCart={removeFromCart} clearCart={() => setCart([])} /></aside>
       </section>
-      {orderPlaced && <div className="order-banner" role="status">Your order has been placed successfully. Thank you for shopping with us!</div>}
+      {orderPlaced && <div className="order-banner" role="status" aria-live="polite">Your order has been placed successfully. Thank you for shopping with us!</div>}
       <footer className="site-footer"><span>Mega Store</span><span>Made for everyday living.</span></footer>
     </main>
   );
