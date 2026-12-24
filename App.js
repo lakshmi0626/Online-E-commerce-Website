@@ -27,19 +27,21 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
   const [sortOrder, setSortOrder] = useState("featured");
+  const [priceLimit, setPriceLimit] = useState("all");
   const [orderPlaced, setOrderPlaced] = useState(false);
 
   const visibleProducts = useMemo(() => {
     let result = products.filter((product) => {
       const matchesCategory = selectedCategory === "All" || product.category === selectedCategory;
       const matchesSearch = product.title.toLowerCase().includes(searchTerm.trim().toLowerCase());
-      return matchesCategory && matchesSearch;
+      const matchesPrice = priceLimit === "all" || product.price <= Number(priceLimit);
+      return matchesCategory && matchesSearch && matchesPrice;
     });
     if (sortOrder === "price-low") result = [...result].sort((a, b) => a.price - b.price);
     if (sortOrder === "price-high") result = [...result].sort((a, b) => b.price - a.price);
     if (sortOrder === "name") result = [...result].sort((a, b) => a.title.localeCompare(b.title));
     return result;
-  }, [selectedCategory, searchTerm, sortOrder]);
+  }, [selectedCategory, searchTerm, sortOrder, priceLimit]);
 
   const addToCart = (product) => {
     setCart((current) => {
@@ -76,12 +78,13 @@ function App() {
           <div className="section-heading"><div><p className="eyebrow">OUR COLLECTION</p><h2>Shop the edit</h2></div><span className="result-count">{visibleProducts.length} products</span></div>
           <div className="toolbar">
             <label className="search-box"><span aria-hidden="true">⌕</span><input aria-label="Search products" placeholder="Search products..." value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} /></label>
+            <label className="sort-control"><span>Max price</span><select aria-label="Maximum price" value={priceLimit} onChange={(event) => setPriceLimit(event.target.value)}><option value="all">Any price</option><option value="1000">Up to ₹1,000</option><option value="2000">Up to ₹2,000</option><option value="5000">Up to ₹5,000</option><option value="10000">Up to ₹10,000</option></select></label>
             <label className="sort-control"><span>Sort by</span><select value={sortOrder} onChange={(event) => setSortOrder(event.target.value)}><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name</option></select></label>
           </div>
           <nav className="categories" aria-label="Product categories">
             {categories.map((category) => <button key={category} type="button" className={selectedCategory === category ? "active" : ""} aria-pressed={selectedCategory === category} onClick={() => setSelectedCategory(category)}>{category}</button>)}
           </nav>
-          {visibleProducts.length ? <div className="product-grid">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} addToCart={addToCart} />)}</div> : <div className="empty-results"><h3>No products found</h3><p>Try another search or category.</p><button onClick={() => { setSearchTerm(""); setSelectedCategory("All"); }}>Clear filters</button></div>}
+          {visibleProducts.length ? <div className="product-grid">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} addToCart={addToCart} />)}</div> : <div className="empty-results"><h3>No products found</h3><p>Try another search or category.</p><button onClick={() => { setSearchTerm(""); setSelectedCategory("All"); setPriceLimit("all"); }}>Clear filters</button></div>}
         </div>
         <aside id="cart" className="cart-panel"><Cart cart={cart} setOrderPlaced={setOrderPlaced} updateQuantity={updateQuantity} removeFromCart={removeFromCart} /></aside>
       </section>
