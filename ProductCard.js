@@ -10,7 +10,7 @@ function ProductCard({ product, addToCart, isWishlisted = false, onToggleWishlis
         <button className={"wishlist-button" + (isWishlisted ? " is-saved" : "")} type="button" aria-label={isWishlisted ? "Remove " + product.title + " from wishlist" : "Save " + product.title + " to wishlist"} aria-pressed={isWishlisted} onClick={() => onToggleWishlist(product.id)}>{isWishlisted ? "♥" : "♡"}</button>
       </div>
       <div className="product-info">
-        <h3>{product.title}</h3>
+        <h3><button className="product-title-button" type="button" onClick={() => onViewDetails(product)}>{product.title}</button></h3>
         <p className="product-description">{product.description}</p>
         <button className="compare-button" type="button" aria-pressed={isCompared} onClick={() => onToggleCompare(product.id)}>{isCompared ? "Selected to compare" : "Compare"}</button>
         <div className="product-card-bottom"><strong>₹{product.price.toLocaleString("en-IN")}</strong><button type="button" onClick={() => addToCart(product)} aria-label={`Add ${product.title} to cart`}>Add to bag <span aria-hidden="true">+</span></button></div>
