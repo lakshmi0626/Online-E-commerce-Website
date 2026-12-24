@@ -3,16 +3,17 @@ import "./ProductCard.css";
 
 function ProductCard({ product, addToCart }) {
   return (
-    <div className="card">
-      <img src={product.image} alt={product.title} />
-      <div>
-        <h3>{product.title}</h3>
-        <p className="price">₹{product.price}</p>
-        <button onClick={() => addToCart(product)}>
-          Add to Cart 🛒
-        </button>
+    <article className="product-card">
+      <div className="product-image-wrap">
+        <img src={product.image} alt={product.title} loading="lazy" />
+        <span className="product-category">{product.category}</span>
       </div>
-    </div>
+      <div className="product-info">
+        <h3>{product.title}</h3>
+        <p className="product-description">{product.description}</p>
+        <div className="product-card-bottom"><strong>₹{product.price.toLocaleString("en-IN")}</strong><button type="button" onClick={() => addToCart(product)} aria-label={`Add ${product.title} to cart`}>Add to bag <span aria-hidden="true">+</span></button></div>
+      </div>
+    </article>
   );
 }
 

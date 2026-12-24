@@ -1,60 +1,39 @@
 import React, { useState } from "react";
 import "./Cart.css";
 
-function Cart({ cart, setOrderPlaced }) {
+function Cart({ cart, setOrderPlaced, updateQuantity, removeFromCart }) {
   const [address, setAddress] = useState("");
-  const [delivery, setDelivery] = useState("Standard");
+  const [delivery, setDelivery] = useState("Standard Delivery");
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const deliveryFee = delivery === "Express Delivery" && cart.length ? 99 : 0;
+  const total = subtotal + deliveryFee;
 
-  const total = cart.reduce(
-    (acc, item) => acc + item.price * item.qty,
-    0
-  );
-
-  const placeOrder = () => {
-    if (!address) {
-      alert("Enter address");
+  const placeOrder = (event) => {
+    event.preventDefault();
+    if (!cart.length) return;
+    if (address.trim().length < 10) {
+      window.alert("Please enter a complete delivery address (at least 10 characters).");
       return;
     }
     setOrderPlaced(true);
   };
 
   return (
-    <div className="cart">
-      <h2>🛒 Cart</h2>
-
-      {cart.length === 0 && <p>No items</p>}
-
-      {cart.map((item) => (
-        <div key={item.id} className="cart-item">
-          <span>{item.title}</span>
-          <span>Qty: {item.qty}</span>
-          <span>₹{item.price * item.qty}</span>
-        </div>
-      ))}
-
-      {cart.length > 0 && (
-        <>
-          <h3>Total: ₹{total}</h3>
-
-          <textarea
-            placeholder="Enter Delivery Address"
-            value={address}
-            onChange={(e) => setAddress(e.target.value)}
-          />
-
-          <select
-            value={delivery}
-            onChange={(e) => setDelivery(e.target.value)}
-          >
-            <option>Standard Delivery</option>
-            <option>Express Delivery</option>
-          </select>
-
-          <button onClick={placeOrder}>Place Order 🚀</button>
-        </>
-      )}
-    </div>
+    <section className="cart-card">
+      <div className="cart-heading"><div><p className="eyebrow">YOUR SELECTION</p><h2>Your bag <span>({cart.reduce((sum, item) => sum + item.qty, 0)})</span></h2></div><span className="cart-icon">⌑</span></div>
+      {!cart.length ? <div className="cart-empty"><span>♡</span><p>Your bag is waiting.</p><small>Add something you love from the collection.</small></div> : <>
+        <div className="cart-items">{cart.map((item) => <div className="cart-item" key={item.id}><img src={item.image} alt="" /><div className="cart-item-details"><strong>{item.title}</strong><span>₹{item.price.toLocaleString("en-IN")}</span><div className="quantity-control"><button type="button" onClick={() => updateQuantity(item.id, -1)} aria-label={`Decrease ${item.title} quantity`}>−</button><span>{item.qty}</span><button type="button" onClick={() => updateQuantity(item.id, 1)} aria-label={`Increase ${item.title} quantity`}>+</button><button className="remove-item" type="button" onClick={() => removeFromCart(item.id)}>Remove</button></div></div><b>₹{(item.price * item.qty).toLocaleString("en-IN")}</b></div>)}</div>
+        <form onSubmit={placeOrder} className="checkout-form">
+          <label>Delivery address<textarea required minLength="10" placeholder="House no., street, city, PIN code" value={address} onChange={(event) => setAddress(event.target.value)} /></label>
+          <label>Delivery option<select value={delivery} onChange={(event) => setDelivery(event.target.value)}><option>Standard Delivery</option><option>Express Delivery</option></select></label>
+          <div className="price-line"><span>Subtotal</span><span>₹{subtotal.toLocaleString("en-IN")}</span></div>
+          <div className="price-line"><span>Delivery</span><span>{deliveryFee ? `₹${deliveryFee}` : "Free"}</span></div>
+          <div className="price-total"><span>Total</span><strong>₹{total.toLocaleString("en-IN")}</strong></div>
+          <button className="checkout-button" type="submit">Place order <span>→</span></button>
+          <small className="secure-note">Secure checkout · Free standard delivery</small>
+        </form>
+      </>}
+    </section>
   );
 }
-
 export default Cart;
