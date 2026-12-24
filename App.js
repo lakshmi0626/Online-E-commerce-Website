@@ -30,6 +30,7 @@ function App() {
   const [sortOrder, setSortOrder] = useState("featured");
   const [priceLimit, setPriceLimit] = useState("all");
   const [orderPlaced, setOrderPlaced] = useState(false);
+  const [compareIds, setCompareIds] = useState([]);
 
   React.useEffect(() => { window.localStorage.setItem("mega-store-cart", JSON.stringify(cart)); }, [cart]);
   React.useEffect(() => { window.localStorage.setItem("mega-store-wishlist", JSON.stringify(wishlist)); }, [wishlist]);
@@ -95,12 +96,17 @@ function App() {
             {categories.map((category) => <button key={category} type="button" className={selectedCategory === category ? "active" : ""} aria-pressed={selectedCategory === category} onClick={() => setSelectedCategory(category)}>{category}</button>)}
           </nav>
 
+          {compareIds.length > 0 && <div className="compare-summary" role="status"><strong>{compareIds.length}/3 products selected to compare</strong><span>{products.filter((item) => compareIds.includes(item.id)).map((item) => item.title).join(" · ")}</span><button type="button" onClick={() => setCompareIds([])}>Clear comparison</button></div>}
+          {visibleProducts.length ? <div className="product-grid">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} addToCart={addToCart} />)}</div> : <div className="empty-results"><h3>No products found</h3><p>Try another search or category.</p><button onClick={() => { setSearchTerm(""); setSelectedCategory("All"); }}>Clear filters</button></div>}
+=======
+
           {visibleProducts.length ? <div className="product-grid" aria-label="Product results">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} addToCart={addToCart} />)}</div> : <div className="empty-results"><h3>No products found</h3><p>Try another search or category.</p><button onClick={() => { setSearchTerm(""); setSelectedCategory("All"); }}>Clear filters</button></div>}
 =======
  
           {visibleProducts.length ? <div className="product-grid">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} addToCart={addToCart} />)}</div> : <div className="empty-results"><h3>No products found</h3><p>Try another search or category.</p><button onClick={() => { setSearchTerm(""); setSelectedCategory("All"); setPriceLimit("all"); }}>Clear filters</button></div>}
 =======
           {visibleProducts.length ? <div className="product-grid">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} addToCart={addToCart} isWishlisted={wishlist.includes(product.id)} onToggleWishlist={toggleWishlist} />)}</div> : <div className="empty-results"><h3>No products found</h3><p>Try another search or category.</p><button onClick={() => { setSearchTerm(""); setSelectedCategory("All"); }}>Clear filters</button></div>}
+
 
 
         </div>
