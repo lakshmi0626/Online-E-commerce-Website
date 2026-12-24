@@ -4,20 +4,20 @@ import ProductCard from "./ProductCard";
 import Cart from "./Cart";
 
 const products = [
-  { id: 1, title: "Women Dress", price: 1299, category: "Women Wear", image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80", description: "An easy, elegant dress for everyday plans." },
-  { id: 2, title: "Saree", price: 1999, category: "Women Wear", image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80", description: "A timeless drape for celebrations." },
-  { id: 3, title: "Men Shirt", price: 999, category: "Men Wear", image: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=700&q=80", description: "A versatile shirt with a clean finish." },
-  { id: 4, title: "Jeans", price: 1499, category: "Men Wear", image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=80", description: "A comfortable denim essential." },
-  { id: 5, title: "Running Shoes", price: 1999, category: "Footwear", image: "https://images.unsplash.com/photo-1528701800489-20be3c3caa52?auto=format&fit=crop&w=700&q=80", description: "Lightweight shoes for active days." },
-  { id: 6, title: "Sandals", price: 899, category: "Footwear", image: "https://images.unsplash.com/photo-1600180758890-6c6f2f1b3d5e?auto=format&fit=crop&w=700&q=80", description: "Simple comfort for warm-weather outings." },
-  { id: 7, title: "Headphones", price: 2999, category: "Electronics", image: "https://images.unsplash.com/photo-1518449031130-28f6d8b3f0c0?auto=format&fit=crop&w=700&q=80", description: "Your everyday audio companion." },
-  { id: 8, title: "Mobile Phone", price: 14999, category: "Electronics", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80", description: "A smart device for work and play." },
-  { id: 9, title: "Makeup Kit", price: 1499, category: "Beauty", image: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=80", description: "A curated set of beauty essentials." },
-  { id: 10, title: "Sofa", price: 9999, category: "Home", image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=80", description: "A cozy centrepiece for your living room." },
-  { id: 11, title: "Cricket Bat", price: 2499, category: "Sports", image: "https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=700&q=80", description: "Gear up for your next game." },
-  { id: 12, title: "Programming Book", price: 599, category: "Books", image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=700&q=80", description: "A useful addition to your learning shelf." },
-  { id: 13, title: "Rice Bag", price: 899, category: "Grocery", image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=700&q=80", description: "A pantry staple for your home." },
-  { id: 14, title: "Watch", price: 1999, category: "Accessories", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80", description: "A minimal watch for every occasion." }
+  { id: 1, stock: 8, title: "Women Dress", price: 1299, category: "Women Wear", image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80", description: "An easy, elegant dress for everyday plans." },
+  { id: 2, stock: 0, title: "Saree", price: 1999, category: "Women Wear", image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80", description: "A timeless drape for celebrations." },
+  { id: 3, stock: 3, title: "Men Shirt", price: 999, category: "Men Wear", image: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=700&q=80", description: "A versatile shirt with a clean finish." },
+  { id: 4, stock: 12, title: "Jeans", price: 1499, category: "Men Wear", image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=80", description: "A comfortable denim essential." },
+  { id: 5, stock: 2, title: "Running Shoes", price: 1999, category: "Footwear", image: "https://images.unsplash.com/photo-1528701800489-20be3c3caa52?auto=format&fit=crop&w=700&q=80", description: "Lightweight shoes for active days." },
+  { id: 6, stock: 0, title: "Sandals", price: 899, category: "Footwear", image: "https://images.unsplash.com/photo-1600180758890-6c6f2f1b3d5e?auto=format&fit=crop&w=700&q=80", description: "Simple comfort for warm-weather outings." },
+  { id: 7, stock: 10, title: "Headphones", price: 2999, category: "Electronics", image: "https://images.unsplash.com/photo-1518449031130-28f6d8b3f0c0?auto=format&fit=crop&w=700&q=80", description: "Your everyday audio companion." },
+  { id: 8, stock: 10, title: "Mobile Phone", price: 14999, category: "Electronics", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80", description: "A smart device for work and play." },
+  { id: 9, stock: 10, title: "Makeup Kit", price: 1499, category: "Beauty", image: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=80", description: "A curated set of beauty essentials." },
+  { id: 10, stock: 10, title: "Sofa", price: 9999, category: "Home", image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=80", description: "A cozy centrepiece for your living room." },
+  { id: 11, stock: 10, title: "Cricket Bat", price: 2499, category: "Sports", image: "https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=700&q=80", description: "Gear up for your next game." },
+  { id: 12, stock: 10, title: "Programming Book", price: 599, category: "Books", image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=700&q=80", description: "A useful addition to your learning shelf." },
+  { id: 13, stock: 10, title: "Rice Bag", price: 899, category: "Grocery", image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=700&q=80", description: "A pantry staple for your home." },
+  { id: 14, stock: 10, title: "Watch", price: 1999, category: "Accessories", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80", description: "A minimal watch for every occasion." }
 ];
 
 const categories = ["All", ...new Set(products.map((product) => product.category))];
