@@ -95,7 +95,7 @@ function App() {
           {visibleProducts.length ? <div className="product-grid">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} addToCart={addToCart} isWishlisted={wishlist.includes(product.id)} onToggleWishlist={toggleWishlist} />)}</div> : <div className="empty-results"><h3>No products found</h3><p>Try another search or category.</p><button onClick={() => { setSearchTerm(""); setSelectedCategory("All"); }}>Clear filters</button></div>}
 
         </div>
-        <aside id="cart" className="cart-panel"><Cart cart={cart} setOrderPlaced={setOrderPlaced} updateQuantity={updateQuantity} removeFromCart={removeFromCart} /></aside>
+        <aside id="cart" className="cart-panel"><Cart cart={cart} setOrderPlaced={setOrderPlaced} updateQuantity={updateQuantity} removeFromCart={removeFromCart} clearCart={() => setCart([])} /></aside>
       </section>
       {orderPlaced && <div className="order-banner" role="status">Your order has been placed successfully. Thank you for shopping with us!</div>}
       <footer className="site-footer"><span>Mega Store</span><span>Made for everyday living.</span></footer>
